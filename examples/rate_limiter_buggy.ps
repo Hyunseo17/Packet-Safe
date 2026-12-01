@@ -1,0 +1,10 @@
+// Rate limiter where the `else` was forgotten.
+let p; let sent; let limit;
+sent = 0;
+limit = 3;
+while (has_packet()) {
+  p = recv();
+  if (sent < limit) { send(p, 1); sent = sent + 1; }
+  drop(p);                      // BUG: meant to be the else branch
+}
+print(sent);

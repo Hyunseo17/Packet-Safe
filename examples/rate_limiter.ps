@@ -1,0 +1,10 @@
+// Rate limiter: forward the first `limit` packets, drop the rest.
+let p; let sent; let limit;
+sent = 0;
+limit = 3;
+while (has_packet()) {
+  p = recv();
+  if (sent < limit) { send(p, 1); sent = sent + 1; }
+  else { drop(p); }
+}
+print(sent);

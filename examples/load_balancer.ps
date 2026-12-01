@@ -1,0 +1,17 @@
+// Load balancer. Header: byte 0 = protocol, byte 1 = source address.
+// TCP (6) is spread over ports 1 and 2 by source address, UDP (17) goes
+// to port 3, and anything else (or a packet too short to have a header)
+// is dropped.
+let p; let proto; let src;
+while (has_packet()) {
+  p = recv();
+  if (len(p) < 2) {
+    drop(p);
+  } else {
+    proto = read(p, 0);
+    src = read(p, 1);
+    if (proto == 6) { send(p, 1 + src % 2); }
+    else if (proto == 17) { send(p, 3); }
+    else { drop(p); }
+  }
+}

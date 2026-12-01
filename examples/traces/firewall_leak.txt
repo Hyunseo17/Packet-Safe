@@ -1,0 +1,4 @@
+# the port-25 packet is neither sent nor dropped by firewall_buggy.ps
+80 10 20
+25 10 21
+22 11 22

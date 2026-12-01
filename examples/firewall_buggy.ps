@@ -1,0 +1,11 @@
+let p; let port; let count;
+count = 0;
+while (has_packet()) {
+  p = recv();
+  port = read(p, 0);            // header byte 0 = destination port
+  if (port == 22) { drop(p); }
+  else {
+    if (port == 80) { send(p, 1); count = count + 1; }
+  }                             // BUG: any other port is leaked
+}
+print(count);

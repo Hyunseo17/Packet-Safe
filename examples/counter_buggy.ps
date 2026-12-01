@@ -1,0 +1,10 @@
+// Traffic counter that forgets to initialize `bytes`.
+let p; let packets; let bytes;
+packets = 0;
+while (has_packet()) {
+  p = recv();
+  packets = packets + 1;
+  bytes = bytes + len(p);       // BUG: bytes is never initialized
+  drop(p);
+}
+print(packets);

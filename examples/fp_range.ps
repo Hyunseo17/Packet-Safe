@@ -1,0 +1,8 @@
+// False positive: a byte is always < 256, so the packet is always dropped,
+// but the analyzer does not track value ranges.
+let p; let b;
+while (has_packet()) {
+  p = recv();
+  b = read(p, 0);
+  if (b < 256) { drop(p); }
+}

@@ -1,0 +1,4 @@
+# one packet per line: byte 0 is the destination port
+80 10 20
+22 10 21
+80 11 22

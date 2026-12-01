@@ -1,0 +1,5 @@
+// Definite use-after-send.
+let p;
+p = recv();
+send(p, 1);
+print(read(p, 0));

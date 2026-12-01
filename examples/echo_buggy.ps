@@ -1,0 +1,15 @@
+// Echo server that mirrors each request to a monitor port, then logs it.
+let req; let reply;
+while (has_packet()) {
+  req = recv();
+  if (len(req) < 2) {
+    drop(req);
+  } else {
+    reply = alloc(2);
+    write(reply, 0, read(req, 1));
+    write(reply, 1, read(req, 0));
+    send(reply, read(req, 1));
+    send(req, 9);               // mirror the request to the monitor port
+    print(read(req, 0));        // BUG: req was already sent
+  }
+}

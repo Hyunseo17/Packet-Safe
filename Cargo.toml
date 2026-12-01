@@ -1,0 +1,14 @@
+[package]
+name = "packetsafe"
+version = "0.1.0"
+edition = "2021"
+description = "A toy packet-processing language with an interpreter and a static analyzer for buffer-ownership errors"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "packetsafe"
+path = "src/main.rs"
+
+[dependencies]

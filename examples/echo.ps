@@ -1,0 +1,19 @@
+// Echo server. Header: byte 0 = destination, byte 1 = source.
+// Every request gets a 2-byte reply with source and destination swapped,
+// sent back to the source port; then the request is freed.
+let req; let reply; let answered;
+answered = 0;
+while (has_packet()) {
+  req = recv();
+  if (len(req) < 2) {
+    drop(req);
+  } else {
+    reply = alloc(2);
+    write(reply, 0, read(req, 1));
+    write(reply, 1, read(req, 0));
+    send(reply, read(req, 1));
+    drop(req);
+    answered = answered + 1;
+  }
+}
+print(answered);

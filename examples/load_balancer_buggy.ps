@@ -1,0 +1,11 @@
+// Load balancer with two bugs.
+let p; let proto; let src;
+while (has_packet()) {
+  p = recv();
+  if (len(p) < 2) { drop(p); }   // BUG 1: falls through and reads the dropped packet
+  proto = read(p, 0);
+  src = read(p, 1);
+  if (proto == 6) { send(p, 1 + src % 2); }
+  else if (proto == 17) { send(p, 3); }
+  // BUG 2: other protocols are never sent or dropped
+}

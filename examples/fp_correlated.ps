@@ -1,0 +1,10 @@
+// False positive: two branches with correlated conditions. Every packet
+// is released exactly once, but the analyzer does not track that the
+// conditions are complementary.
+let p; let port;
+while (has_packet()) {
+  p = recv();
+  port = read(p, 0);
+  if (port == 80) { send(p, 1); }
+  if (port != 80) { drop(p); }
+}

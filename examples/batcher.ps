@@ -1,0 +1,18 @@
+// Pair batcher: hold one packet and forward packets two at a time; flush
+// the odd one out at the end. This program is CORRECT, but the analyzer
+// cannot relate the flag `have` to whether `held` owns a packet, so it
+// reports false positives (see README, "Expected imprecision").
+let p; let held; let have;
+have = 0;
+while (has_packet()) {
+  p = recv();
+  if (have == 1) {
+    send(held, 1);
+    send(p, 1);
+    have = 0;
+  } else {
+    held = p;                   // move: p no longer owns the packet
+    have = 1;
+  }
+}
+if (have == 1) { send(held, 1); }
